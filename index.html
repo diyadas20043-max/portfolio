@@ -115,21 +115,53 @@
     .hero{position:relative;width:100%;max-width:1480px;margin:0 auto;min-height:clamp(500px,calc(100vh - 90px),690px);padding:0 34px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
     .hero-stage{position:relative;width:100%;height:clamp(490px,calc(100vh - 94px),680px);display:flex;align-items:flex-end;justify-content:center}
 
-    /* Handwritten Side Notes */
+    /* Handwritten Side Notes — Live Pen-Write Animation */
     .hero-hand{position:absolute;font-family:"Shadows Into Light","Caveat",cursive;font-size:clamp(24px,2.45vw,35px);line-height:1.18;letter-spacing:.04em;color:#1b1b1b;text-transform:uppercase;z-index:4;user-select:none}
     .hero-hand-left{left:clamp(2%,5.5vw,8%);top:46%;transform:translateY(-50%) rotate(-1.5deg)}
     .hero-hand-right{right:clamp(1.5%,4vw,6%);top:45%;transform:translateY(-50%) rotate(-.8deg);text-align:center}
-    .hero-hand-right span{display:block}
-    .hero-hand-right span + span{padding-left:18px}
+    .hero-hand-right .hand-line{display:block;white-space:nowrap}
+    .hero-hand-right .hand-line + .hand-line{padding-left:18px}
+    .hand-char{
+      display:inline-block;
+      opacity:0;
+      clip-path:polygon(0 0, 0 0, -30% 100%, -30% 100%);
+      transform:translate(-1.5px, 2px) scale(.94);
+      will-change:clip-path, transform, opacity;
+    }
+    .hand-char.space{width:.34em}
+    .hand-char.written{
+      animation:penWriteChar var(--char-dur, 95ms) cubic-bezier(.22,.61,.36,1) forwards;
+    }
+    @keyframes penWriteChar{
+      0%{
+        opacity:0;
+        clip-path:polygon(0 0, 0 0, -30% 100%, -30% 100%);
+        transform:translate(-1.5px, 2px) scale(.94);
+      }
+      35%{
+        opacity:1;
+      }
+      100%{
+        opacity:1;
+        clip-path:polygon(-10% -10%, 140% -10%, 115% 115%, -30% 115%);
+        transform:translate(0, 0) scale(1);
+      }
+    }
 
     /* Centerpiece Portrait & Orbiting Role Stars */
     .hero-portrait-wrap{position:relative;width:min(860px,100%);height:100%;display:flex;align-items:flex-end;justify-content:center}
     .hero-cutout-photo{display:block;width:clamp(410px,50vw,670px);max-height:96%;height:auto;object-fit:contain;object-position:bottom center;filter:grayscale(100%) contrast(1.06) brightness(.98);user-select:none;pointer-events:none;z-index:2}
 
-    .role-star-item{position:absolute;display:inline-flex;flex-direction:column;align-items:center;gap:4px;font:500 13.5px/1.1 var(--sans);color:#181818;letter-spacing:-.01em;z-index:5;transition:transform .24s cubic-bezier(.34,1.56,.64,1), color .2s}
-    .role-star-item .star-glyph{font-size:11px;line-height:1;color:#181818;transition:transform .32s cubic-bezier(.34,1.56,.64,1), color .2s}
-    .role-star-item:hover{transform:translateY(-3px) scale(1.07);color:var(--accent)}
-    .role-star-item:hover .star-glyph{transform:rotate(72deg) scale(1.25);color:var(--accent)}
+    .role-star-item{position:absolute;display:inline-flex;flex-direction:column;align-items:center;gap:4px;font:500 13.5px/1.1 var(--sans);color:#181818;letter-spacing:-.01em;z-index:5;opacity:0;transform:translateY(8px) scale(.9);transition:opacity .38s cubic-bezier(.22,1,.36,1), transform .38s cubic-bezier(.34,1.56,.64,1), color .2s}
+    .role-star-item.shown{opacity:1;transform:translateY(0) scale(1)}
+    .role-star-item .star-glyph{font-size:11px;line-height:1;color:#181818;transition:transform .36s cubic-bezier(.34,1.56,.64,1), color .2s}
+    .role-star-item.shown .star-glyph{animation:starPopIn .48s cubic-bezier(.34,1.56,.64,1) both}
+    .role-star-item.shown:hover{transform:translateY(-3px) scale(1.07);color:var(--accent)}
+    .role-star-item.shown:hover .star-glyph{transform:rotate(72deg) scale(1.25);color:var(--accent)}
+    @keyframes starPopIn{
+      0%{transform:scale(0) rotate(-90deg)}
+      100%{transform:scale(1) rotate(0deg)}
+    }
 
     /* Exact Arc Coordinates Orbiting Larger Portrait Head */
     .role-1{top:7%;left:23%}        /* Upper-left (like DJ) */
@@ -729,7 +761,7 @@
       .hero-hand{font-size:18px}
       .hero-hand-left{left:2%;top:10%;transform:rotate(-2deg)}
       .hero-hand-right{right:2%;top:10%;transform:rotate(1deg)}
-      .hero-hand-right span + span{padding-left:6px}
+      .hero-hand-right .hand-line + .hand-line{padding-left:6px}
       .hero-cutout-photo{width:min(330px,84vw);max-height:74%}
       .role-star-item{font-size:11.5px}
       .role-1{top:23%;left:22%}
@@ -1101,27 +1133,27 @@
 
       <div class="hero-stage">
         <!-- Left Handwritten Greeting -->
-        <div class="hero-hand hero-hand-left" aria-hidden="true">HI! I'M A...</div>
+        <div class="hero-hand hero-hand-left" id="heroHandLeft" data-write="HI! I'M A..." aria-hidden="true">HI! I'M A...</div>
 
         <!-- Centered Monochrome Cutout Portrait & Orbiting Role Constellation -->
         <div class="hero-portrait-wrap">
-          <a href="#experience" class="role-star-item role-1" data-cursor="EXPLORE">
+          <a href="#experience" class="role-star-item role-1" data-role-order="2" data-cursor="EXPLORE">
             <span>Researcher</span>
             <span class="star-glyph" aria-hidden="true">★</span>
           </a>
-          <a href="/notebook/" class="role-star-item role-2" data-cursor="READ">
+          <a href="/notebook/" class="role-star-item role-2" data-role-order="1" data-cursor="READ">
             <span>Writer</span>
             <span class="star-glyph" aria-hidden="true">★</span>
           </a>
-          <a href="#skills" class="role-star-item role-3" data-cursor="SKILLS">
+          <a href="#skills" class="role-star-item role-3" data-role-order="0" data-cursor="SKILLS">
             <span>Strategist</span>
             <span class="star-glyph" aria-hidden="true">★</span>
           </a>
-          <a href="#work" class="role-star-item role-4" data-cursor="WORK">
+          <a href="#work" class="role-star-item role-4" data-role-order="3" data-cursor="WORK">
             <span>Storyteller</span>
             <span class="star-glyph" aria-hidden="true">★</span>
           </a>
-          <a href="#work" class="role-star-item role-5" data-cursor="VIEW">
+          <a href="#work" class="role-star-item role-5" data-role-order="4" data-cursor="VIEW">
             <span>Marketer</span>
             <span class="star-glyph" aria-hidden="true">★</span>
           </a>
@@ -1130,9 +1162,9 @@
         </div>
 
         <!-- Right Handwritten Note -->
-        <div class="hero-hand hero-hand-right" aria-hidden="true">
-          <span>WRITING &amp; CREATING</span>
-          <span>IN INDIA</span>
+        <div class="hero-hand hero-hand-right" id="heroHandRight" aria-hidden="true">
+          <span class="hand-line" data-write="WRITING &amp; CREATING">WRITING &amp; CREATING</span>
+          <span class="hand-line" data-write="IN INDIA">IN INDIA</span>
         </div>
       </div>
     </section>
@@ -1605,8 +1637,93 @@
     updateHeroClock();
     setInterval(updateHeroClock, 1000);
 
+    // Hero Live Handwriting Choreography (Left -> Orbiting Role Arc -> Right)
+    const splitForHandwriting = el => {
+      const text = el.textContent;
+      el.textContent = '';
+      const chars = [];
+      for (const ch of text) {
+        const s = document.createElement('span');
+        if (ch === ' ') {
+          s.className = 'hand-char space';
+          s.innerHTML = '&nbsp;';
+        } else {
+          s.className = 'hand-char';
+          s.textContent = ch;
+        }
+        el.appendChild(s);
+        chars.push({ el: s, ch });
+      }
+      return chars;
+    };
+
+    const handLeftEl = document.getElementById('heroHandLeft');
+    const handRightLines = Array.from(document.querySelectorAll('#heroHandRight .hand-line'));
+    const roleItems = Array.from(document.querySelectorAll('.role-star-item'))
+      .sort((a, b) => (+a.dataset.roleOrder || 0) - (+b.dataset.roleOrder || 0));
+
+    const leftChars = handLeftEl ? splitForHandwriting(handLeftEl) : [];
+    const rightLineChars = handRightLines.map(splitForHandwriting);
+
+    let heroWrittenOnce = false;
+    const playHeroHandwriting = () => {
+      if (heroWrittenOnce) return;
+      heroWrittenOnce = true;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.location.search.includes('nopreload')) {
+        [...leftChars, ...rightLineChars.flat()].forEach(c => c.el.classList.add('written'));
+        roleItems.forEach(r => r.classList.add('shown'));
+        return;
+      }
+
+      let t = 140; // Start right as curtain lifts
+
+      // Act 1: Pen writes "HI! I'M A..." with natural human wrist cadence
+      leftChars.forEach(({ el, ch }) => {
+        if (ch === ' ') {
+          t += 70;
+          el.classList.add('written');
+          return;
+        }
+        const dur = ch === '.' ? 80 : (ch === '!' || ch === "'" ? 75 : 95);
+        el.style.setProperty('--char-dur', `${dur}ms`);
+        setTimeout(() => el.classList.add('written'), t);
+        if (ch === '!') t += 145;
+        else if (ch === '.') t += 105;
+        else if (ch === "'") t += 55;
+        else t += 52;
+      });
+
+      // Act 2: Orbiting Role Constellation pops clockwise around Diya's portrait
+      t += 120;
+      roleItems.forEach(item => {
+        setTimeout(() => item.classList.add('shown'), t);
+        t += 135;
+      });
+
+      // Act 3: Pen writes "WRITING & CREATING" -> "IN INDIA"
+      t += 110;
+      rightLineChars.forEach((lineArr, lineIdx) => {
+        if (lineIdx > 0) t += 165; // Natural line-break wrist move
+        lineArr.forEach(({ el, ch }) => {
+          if (ch === ' ') {
+            t += 68;
+            el.classList.add('written');
+            return;
+          }
+          const dur = ch === '&' ? 115 : 92;
+          el.style.setProperty('--char-dur', `${dur}ms`);
+          setTimeout(() => el.classList.add('written'), t);
+          t += ch === '&' ? 95 : 48;
+        });
+      });
+    };
+
     const preloader = document.getElementById('preloader');
-    if (window.location.search.includes('nopreload')) preloader.style.display = 'none';
+    if (window.location.search.includes('nopreload')) {
+      preloader.style.display = 'none';
+      playHeroHandwriting();
+    }
     const preCount = document.getElementById('preCount');
     let count = 0;
     const preInterval = setInterval(() => {
@@ -1617,7 +1734,10 @@
         clearInterval(preInterval);
         setTimeout(() => {
           preloader.classList.add('done');
-          setTimeout(playSignature, 320);
+          setTimeout(() => {
+            playSignature();
+            playHeroHandwriting();
+          }, 340);
         }, 220);
       } else {
         preCount.textContent = String(count).padStart(2, '0');
