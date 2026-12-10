@@ -313,60 +313,59 @@
 
     .navlinks {
       display: flex;
-      gap: 14px;
+      gap: 10px;
       align-items: center;
       padding-top: 2px;
       white-space: nowrap
     }
 
-    /* Neo-Brutalist 3D Extruded Block Buttons */
-    .neo-btn {
+    /* Y2K Pop-Punk Die-Cut Sticker Buttons */
+    .y2k-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 10px 18px;
-      border: 2px solid #111111;
-      border-radius: 0;
-      font: 600 13px/1 var(--sans);
-      color: #111111;
-      letter-spacing: -.01em;
-      box-shadow:
-        1px 1px 0 #111111,
-        2px 2px 0 #111111,
-        3px 3px 0 #111111,
-        4px 4px 0 #111111,
-        5px 5px 0 #111111,
-        6px 6px 0 #111111;
-      transition: transform .14s cubic-bezier(.22, 1, .36, 1), box-shadow .14s cubic-bezier(.22, 1, .36, 1);
+      height: 44px;
+      padding: 0 22px;
+      font: 700 12.5px/1 var(--sans);
+      color: #151515;
+      letter-spacing: .01em;
+      z-index: 1;
+      filter: drop-shadow(0 0 1.5px #151515) drop-shadow(2px 3px 0 rgba(25, 25, 25, .28));
+      transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease;
     }
 
-    .neo-btn:hover {
-      transform: translate(-1.5px, -1.5px);
-      color: #111111 !important;
-      box-shadow:
-        1px 1px 0 #111111,
-        2px 2px 0 #111111,
-        3px 3px 0 #111111,
-        4px 4px 0 #111111,
-        5px 5px 0 #111111,
-        6px 6px 0 #111111,
-        7px 7px 0 #111111,
-        8px 8px 0 #111111;
+    .y2k-btn.y2k-dark {
+      color: #ffffff;
     }
 
-    .neo-btn:active {
-      transform: translate(4px, 4px);
-      box-shadow:
-        1px 1px 0 #111111,
-        2px 2px 0 #111111;
+    .y2k-btn svg.y2k-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: visible;
+      pointer-events: none;
     }
 
-    .neo-pink { background: #ff82d6; }
-    .neo-yellow { background: #ffc117; }
-    .neo-purple { background: #9353f7; }
-    .neo-orange { background: #f26430; }
-    .neo-green { background: #4ad682; }
+    .y2k-btn:hover {
+      transform: translateY(-2px) scale(1.08) rotate(-2.5deg);
+      color: #151515 !important;
+      filter: drop-shadow(0 0 1.5px #151515) drop-shadow(4px 5px 0 rgba(25, 25, 25, .36));
+    }
+
+    .y2k-btn.y2k-dark:hover {
+      color: #ffffff !important;
+    }
+
+    .y2k-btn:nth-child(even):hover {
+      transform: translateY(-2px) scale(1.08) rotate(2.5deg);
+    }
+
+    .y2k-btn:active {
+      transform: translateY(1px) scale(.97);
+    }
 
     .menu-btn {
       display: none;
@@ -2481,11 +2480,70 @@
 
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">
-        <a class="neo-btn neo-pink" href="#work" data-cursor="WORK">Work</a>
-        <a class="neo-btn neo-yellow" href="/notebook/" data-cursor="READ">Notebook</a>
-        <a class="neo-btn neo-purple" href="#experience" data-cursor="VIEW">Experience</a>
-        <a class="neo-btn neo-orange" href="#about" data-cursor="ABOUT">About</a>
-        <a class="neo-btn neo-green" href="#contact" data-cursor="HELLO">Contact</a>
+        <!-- 1. Work (Hot Pink Spiky Die-Cut Ribbon Sticker) -->
+        <a class="y2k-btn" href="#work" data-cursor="WORK" style="padding:0 24px">
+          <svg class="y2k-bg" viewBox="0 0 130 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10,12 L24,10 L18,6 L108,8 L122,12 L114,25 L124,36 L104,41 L16,40 L8,31 L16,22 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M10,12 L24,10 L18,6 L108,8 L122,12 L114,25 L124,36 L104,41 L16,40 L8,31 L16,22 Z" fill="#ff3b9a" stroke="#151515" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="12,14 34,12 24,39 10,32" fill="#2ee5eb" opacity=".88"/>
+            <circle cx="15" cy="34" r="6" fill="#ffe44d" stroke="#151515" stroke-width="1.6"/>
+            <path d="M13,32 L17,36 M17,32 L13,36" stroke="#151515" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="111,4 117,11 107,13" fill="#ffe44d" stroke="#151515" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span>Work</span>
+        </a>
+
+        <!-- 2. Notebook (Electric Cyan Pill Sticker + Charms) -->
+        <a class="y2k-btn" href="/notebook/" data-cursor="READ" style="padding:0 24px">
+          <svg class="y2k-bg" viewBox="0 0 140 50" preserveAspectRatio="none" aria-hidden="true">
+            <rect x="8" y="9" width="124" height="32" rx="14" fill="#ffffff" stroke="#ffffff" stroke-width="6"/>
+            <rect x="8" y="9" width="124" height="32" rx="14" fill="#32e2ea" stroke="#151515" stroke-width="2"/>
+            <path d="M98,10 L122,10 C128,10 131,14 131,20 L131,32 C131,36 127,40 120,40 L86,40 Z" fill="#ff3b9a"/>
+            <circle cx="122" cy="14" r="5.5" fill="#ffffff" stroke="#151515" stroke-width="1.5"/>
+            <path d="M120,12 L124,16 M124,12 L120,16" stroke="#151515" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M16,12 L22,6 L25,13 Z" fill="#ffe44d" stroke="#151515" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span>Notebook</span>
+        </a>
+
+        <!-- 3. Experience (Acid Yellow Jagged Banner Sticker) -->
+        <a class="y2k-btn" href="#experience" data-cursor="VIEW" style="padding:0 26px">
+          <svg class="y2k-bg" viewBox="0 0 154 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10,10 L30,7 L42,11 L136,8 L146,16 L136,26 L145,37 L122,42 L20,40 L9,33 L18,22 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M10,10 L30,7 L42,11 L136,8 L146,16 L136,26 L145,37 L122,42 L20,40 L9,33 L18,22 Z" fill="#ffe44d" stroke="#151515" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="12,31 38,39 22,40 10,33" fill="#2ee5eb"/>
+            <circle cx="16" cy="32" r="5.5" fill="#ff3b9a" stroke="#151515" stroke-width="1.5"/>
+            <path d="M14,30 L18,34 M18,30 L14,34" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M128,4 C131,1 135,4 132,9 C129,12 126,9 128,4 Z" fill="#2ee5eb" stroke="#151515" stroke-width="1.4"/>
+          </svg>
+          <span>Experience</span>
+        </a>
+
+        <!-- 4. About (Grunge Ink Black Spiky Sticker + Neon Accents) -->
+        <a class="y2k-btn y2k-dark" href="#about" data-cursor="ABOUT" style="padding:0 24px">
+          <svg class="y2k-bg" viewBox="0 0 132 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M9,11 L26,8 L112,7 L124,13 L114,25 L123,36 L104,41 L18,41 L9,33 L16,22 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M9,11 L26,8 L112,7 L124,13 L114,25 L123,36 L104,41 L18,41 L9,33 L16,22 Z" fill="#18181b" stroke="#151515" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="104,8 122,13 114,24 96,12" fill="#ff3b9a"/>
+            <circle cx="15" cy="34" r="5.5" fill="#ffe44d" stroke="#151515" stroke-width="1.5"/>
+            <path d="M13,32 L17,36 M17,32 L13,36" stroke="#151515" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="22,6 28,12 18,13" fill="#ffffff" stroke="#151515" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span>About</span>
+        </a>
+
+        <!-- 5. Contact (Bubblegum Pink Y2K Sticker + Cyan & Yellow Accents) -->
+        <a class="y2k-btn" href="#contact" data-cursor="HELLO" style="padding:0 24px">
+          <svg class="y2k-bg" viewBox="0 0 138 50" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M10,12 L28,8 L118,9 L129,16 L120,27 L128,37 L106,42 L17,40 L9,31 L17,22 Z" fill="#ffffff" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M10,12 L28,8 L118,9 L129,16 L120,27 L128,37 L106,42 L17,40 L9,31 L17,22 Z" fill="#ff8ad4" stroke="#151515" stroke-width="2" stroke-linejoin="round"/>
+            <polygon points="100,10 127,16 119,27 108,21" fill="#ffffff" opacity=".85"/>
+            <circle cx="115" cy="11" r="5.5" fill="#32e2ea" stroke="#151515" stroke-width="1.5"/>
+            <path d="M113,9 L117,13 M117,9 L113,13" stroke="#151515" stroke-width="1.4" stroke-linecap="round"/>
+            <polygon points="22,7 29,11 22,15" fill="#ffe44d" stroke="#151515" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+          <span>Contact</span>
+        </a>
       </nav>
     </div>
   </header>
