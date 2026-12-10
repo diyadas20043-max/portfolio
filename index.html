@@ -584,6 +584,30 @@
       right: 17%
     }
 
+    /* Hero Cursor Glitter, Stars & Shapes Trail */
+    .hero-glitter-particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 6;
+      will-change: transform, opacity;
+      animation: heroGlitterPop var(--g-dur, 780ms) cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    @keyframes heroGlitterPop {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.3) rotate(0deg);
+      }
+      18% {
+        opacity: 1;
+        transform: translate(calc(-50% + var(--g-dx) * .2), calc(-50% + var(--g-dy) * .2)) scale(1.15) rotate(calc(var(--g-rot) * .35));
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--g-dx)), calc(-50% + var(--g-dy) + 18px)) scale(.25) rotate(var(--g-rot));
+      }
+    }
+
     /* Lower-right (like Girl) */
 
     .ticker {
@@ -3438,6 +3462,64 @@
         });
         row.addEventListener('mouseleave', () => expPreview.classList.remove('show'));
       });
+
+      // 3B. Hero Section Glitter, Small Stars & Shapes Cursor Trail
+      const heroEl = document.getElementById('home');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroEl && !prefersReducedMotion) {
+        const glitterColors = ['#f2b71d', '#ff6b4a', '#a63820', '#9bb8ef', '#f2a7b8', '#d9f06b'];
+        const glitterShapes = [
+          // 4-point sparkle
+          (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="${c}" stroke="#191919" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+          // 5-point star
+          (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><polygon points="12,1.5 15.1,8.2 22.5,9.1 17,14.2 18.5,21.5 12,17.9 5.5,21.5 7,14.2 1.5,9.1 8.9,8.2" fill="${c}" stroke="#191919" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+          // Diamond shape
+          (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><polygon points="10,1.5 18.5,10 10,18.5 1.5,10" fill="${c}" stroke="#191919" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+          // Cute triangle shape
+          (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 20 20"><polygon points="10,2 18.5,17.5 1.5,17.5" fill="${c}" stroke="#191919" stroke-width="1.3" stroke-linejoin="round"/></svg>`,
+          // Tiny sparkle dot
+          (c, s) => `<svg width="${s}" height="${s}" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5" fill="${c}" stroke="#191919" stroke-width="1.2"/></svg>`
+        ];
+
+        let lastGx = -999, lastGy = -999, lastGt = 0;
+        const spawnGlitter = (x, y) => {
+          const el = document.createElement('span');
+          el.className = 'hero-glitter-particle';
+          const color = glitterColors[Math.floor(Math.random() * glitterColors.length)];
+          const shapeFn = glitterShapes[Math.floor(Math.random() * glitterShapes.length)];
+          const size = Math.floor(10 + Math.random() * 11); // 10px - 20px
+          const dx = (Math.random() - 0.5) * 34;
+          const dy = (Math.random() - 0.65) * 26;
+          const rot = Math.round((Math.random() - 0.5) * 160);
+          const dur = Math.floor(620 + Math.random() * 320);
+
+          el.style.left = `${x + (Math.random() - 0.5) * 10}px`;
+          el.style.top = `${y + (Math.random() - 0.5) * 10}px`;
+          el.style.setProperty('--g-dx', `${dx}px`);
+          el.style.setProperty('--g-dy', `${dy}px`);
+          el.style.setProperty('--g-rot', `${rot}deg`);
+          el.style.setProperty('--g-dur', `${dur}ms`);
+          el.innerHTML = shapeFn(color, size);
+
+          heroEl.appendChild(el);
+          setTimeout(() => el.remove(), dur + 40);
+        };
+
+        heroEl.addEventListener('mousemove', e => {
+          const now = performance.now();
+          const rect = heroEl.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const dist = Math.hypot(x - lastGx, y - lastGy);
+          if (dist < 18 && now - lastGt < 45) return;
+          lastGx = x;
+          lastGy = y;
+          lastGt = now;
+
+          spawnGlitter(x, y);
+          if (Math.random() > 0.45) spawnGlitter(x, y);
+        }, { passive: true });
+      }
     }
 
     // 4. Draggable Stickers in Hero
