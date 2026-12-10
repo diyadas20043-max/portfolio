@@ -465,7 +465,7 @@
       }
     }
 
-    /* Centerpiece Portrait, Lotus Mandala Halo & Orbiting Role Stars */
+    /* Centerpiece Portrait & Orbiting Role Stars */
     .hero-portrait-wrap {
       position: relative;
       width: min(860px, 100%);
@@ -475,32 +475,6 @@
       justify-content: center
     }
 
-    .hero-mandala-halo {
-      position: absolute;
-      top: 3%;
-      left: 50%;
-      width: clamp(430px, 50vw, 640px);
-      aspect-ratio: 1 / 1;
-      transform: translateX(-50%);
-      background: url("hero-mandala-bg.jpg") center / cover no-repeat;
-      border-radius: 50%;
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, .82) 36%, rgba(0, 0, 0, .42) 50%, rgba(0, 0, 0, .12) 60%, transparent 69%);
-      mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 1) 24%, rgba(0, 0, 0, .82) 36%, rgba(0, 0, 0, .42) 50%, rgba(0, 0, 0, .12) 60%, transparent 69%);
-      opacity: .95;
-      z-index: 1;
-      pointer-events: none;
-      animation: mandalaSlowSpin 95s linear infinite;
-    }
-
-    @keyframes mandalaSlowSpin {
-      from { transform: translateX(-50%) rotate(0deg); }
-      to { transform: translateX(-50%) rotate(360deg); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-mandala-halo { animation: none; }
-    }
-
     .hero-cutout-photo {
       display: block;
       width: clamp(410px, 50vw, 670px);
@@ -508,7 +482,7 @@
       height: auto;
       object-fit: contain;
       object-position: bottom center;
-      filter: grayscale(100%) contrast(1.06) brightness(.98) drop-shadow(0 12px 24px rgba(25, 25, 25, .24));
+      filter: grayscale(100%) contrast(1.06) brightness(.98);
       user-select: none;
       pointer-events: none;
       z-index: 2
@@ -2066,11 +2040,6 @@
         padding-left: 0
       }
 
-      .hero-mandala-halo {
-        top: 13%;
-        width: min(350px, 92vw);
-      }
-
       .hero-cutout-photo {
         width: min(270px, 72vw);
         max-height: 70%
@@ -2540,7 +2509,6 @@
 
         <!-- Centered Monochrome Cutout Portrait & Orbiting Role Constellation -->
         <div class="hero-portrait-wrap">
-          <div class="hero-mandala-halo" aria-hidden="true"></div>
           <a href="#experience" class="role-star-item role-1" data-role-order="2" data-cursor="EXPLORE">
             <span>Researcher</span>
             <span class="star-glyph" aria-hidden="true">★</span>
