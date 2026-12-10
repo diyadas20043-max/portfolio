@@ -94,13 +94,11 @@
     /* Navigation — Minimalist Sticker Bar (Lucy Rae Editorial Style) */
     .site-header{position:sticky;top:0;width:100%;background:transparent;z-index:40;transition:background-color .28s ease, border-color .28s ease, backdrop-filter .28s ease;border-bottom:1.5px solid transparent}
     .site-header.scrolled{background:rgba(247,242,233,.92);backdrop-filter:blur(10px);border-bottom-color:rgba(25,25,25,.14)}
-    .nav{min-height:84px;padding:14px 34px 8px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;width:100%;max-width:1480px;margin:0 auto}
-    .brand-stack{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+    .nav{min-height:76px;padding:12px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;max-width:1480px;margin:0 auto}
+    .brand-stack{display:flex;flex-direction:column;align-items:flex-start}
     .brand{display:inline-flex;align-items:center;white-space:nowrap;padding:0;transition:transform .22s cubic-bezier(.34,1.56,.64,1)}
     .brand:hover{transform:scale(1.04) rotate(-1.5deg)}
-    .brand-logo-img{height:42px;width:auto;display:block;filter:drop-shadow(1.5px 2px 0 rgba(25,25,25,.16))}
-    .hero-datetime{font:500 11px/1.38 var(--sans);color:var(--ink);letter-spacing:-.01em;padding-left:2px}
-    .hero-datetime span{display:block}
+    .brand-logo-img{height:44px;width:auto;display:block;filter:drop-shadow(1.5px 2px 0 rgba(25,25,25,.16))}
 
     .navlinks{display:flex;gap:12px;align-items:center;padding-top:4px;white-space:nowrap}
     .burst-link{position:relative;display:inline-flex;align-items:center;justify-content:center;width:92px;height:36px;font:600 11.5px/1 var(--sans);color:#151515;letter-spacing:-.01em;transition:transform .22s cubic-bezier(.34,1.56,.64,1), filter .22s ease;z-index:1}
@@ -1061,10 +1059,6 @@
         <a class="brand" id="brandLogo" href="#home" data-cursor="TOP" aria-label="Diya Das — Home">
           <img class="brand-logo-img" src="diya-das-logo.png" alt="Diya Das" />
         </a>
-        <div class="hero-datetime" aria-live="off">
-          <span id="liveHeroDate">Wednesday, December 9, 2026</span>
-          <span id="liveHeroTime">05:45:08 PM</span>
-        </div>
       </div>
 
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
@@ -1577,31 +1571,13 @@
 
   
   <script>
-    // 1. Preloader Curtain + Retro Sticker Logo + Live Running Date/Time
+    // 1. Preloader Curtain + Brand Logo
     const brandLogo = document.getElementById('brandLogo');
     const playSignature = () => {
       if (!brandLogo) return;
       brandLogo.classList.add('drawn');
     };
     if (brandLogo) brandLogo.addEventListener('mouseenter', playSignature);
-
-    const liveDateEl = document.getElementById('liveHeroDate');
-    const liveTimeEl = document.getElementById('liveHeroTime');
-    const updateHeroClock = () => {
-      const now = new Date();
-      if (liveDateEl) {
-        liveDateEl.textContent = now.toLocaleDateString('en-US', {
-          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
-        });
-      }
-      if (liveTimeEl) {
-        liveTimeEl.textContent = now.toLocaleTimeString('en-US', {
-          hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-        });
-      }
-    };
-    updateHeroClock();
-    setInterval(updateHeroClock, 1000);
 
     // Hero Live Handwriting Choreography (Left -> Orbiting Role Arc -> Right)
     const splitForHandwriting = el => {
