@@ -1670,6 +1670,23 @@
       gap: 36px;
     }
 
+    .nb-secondary-grid .nb-card:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .nb-secondary-grid .nb-card:last-child:nth-child(odd) .nb-artwork-wrap {
+      margin-bottom: 0;
+    }
+
+    .nb-secondary-grid .nb-card:last-child:nth-child(odd) .nb-card-body {
+      display: flex;
+      flex-direction: column;
+    }
+
     .nb-card {
       background: #FAF6EE;
       border: 1px solid rgba(23, 23, 23, 0.16);
@@ -1742,6 +1759,11 @@
       .nb-secondary-grid {
         grid-template-columns: 1fr;
         gap: 28px;
+      }
+
+      .nb-secondary-grid .nb-card:last-child:nth-child(odd) {
+        grid-template-columns: 1fr;
+        gap: 20px;
       }
 
       .nb-card {
@@ -3148,6 +3170,7 @@
               </div>
             </div>
 
+            <div class="nb-card-body">
             <div class="nb-meta">
               <span class="nb-meta-tag">WRITING &amp; FREELANCING</span>
               <span>ISSUE 01 · 4 MIN READ</span>
@@ -3161,6 +3184,7 @@
             <div class="nb-action-row">
               <a href="/notebook/beyond-freelancing-platforms/" class="nb-read-btn" data-cursor="READ"><span>Read the
                   story ↗</span></a>
+            </div>
             </div>
           </article>
         </div>
@@ -3888,58 +3912,7 @@
 
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (!prefersReduced) {
-        // Section header elements fade in with gentle upward motion
-        gsap.from('.nb-kicker, .nb-title, .nb-intro, .nb-divider', {
-          scrollTrigger: {
-            trigger: '#notebook',
-            start: 'top 82%',
-          },
-          y: 22,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.1,
-          ease: 'power2.out'
-        });
-
-        // Featured collage soft reveal
-        gsap.from('.nb-featured .nb-artwork-wrap', {
-          scrollTrigger: {
-            trigger: '.nb-featured',
-            start: 'top 78%',
-          },
-          scale: 0.96,
-          opacity: 0,
-          duration: 1.0,
-          ease: 'power2.out'
-        });
-
-        // Featured content reveal
-        gsap.from('.nb-featured .nb-content', {
-          scrollTrigger: {
-            trigger: '.nb-featured',
-            start: 'top 75%',
-          },
-          y: 24,
-          opacity: 0,
-          duration: 0.85,
-          delay: 0.15,
-          ease: 'power2.out'
-        });
-
-        // Secondary cards reveal progressively
-        gsap.from('.nb-card', {
-          scrollTrigger: {
-            trigger: '.nb-secondary-grid',
-            start: 'top 78%',
-          },
-          y: 28,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.18,
-          ease: 'power2.out'
-        });
-
-        // Subtle 3–5px mouse parallax on collage artwork
+        // Subtle 3–5px mouse parallax on collage artwork (no opacity: 0 traps so cards never stay blank)
         document.querySelectorAll('.nb-artwork-wrap').forEach(wrap => {
           wrap.addEventListener('mousemove', e => {
             const rect = wrap.getBoundingClientRect();
