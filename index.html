@@ -313,44 +313,60 @@
 
     .navlinks {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
-      padding-top: 4px;
+      padding-top: 2px;
       white-space: nowrap
     }
 
-    .burst-link {
+    /* Neo-Brutalist 3D Extruded Block Buttons */
+    .neo-btn {
       position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 92px;
-      height: 36px;
-      font: 600 11.5px/1 var(--sans);
-      color: #151515;
+      padding: 10px 18px;
+      border: 2px solid #111111;
+      border-radius: 0;
+      font: 600 13px/1 var(--sans);
+      color: #111111;
       letter-spacing: -.01em;
-      transition: transform .22s cubic-bezier(.34, 1.56, .64, 1), filter .22s ease;
-      z-index: 1
+      box-shadow:
+        1px 1px 0 #111111,
+        2px 2px 0 #111111,
+        3px 3px 0 #111111,
+        4px 4px 0 #111111,
+        5px 5px 0 #111111,
+        6px 6px 0 #111111;
+      transition: transform .14s cubic-bezier(.22, 1, .36, 1), box-shadow .14s cubic-bezier(.22, 1, .36, 1);
     }
 
-    .burst-link svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      overflow: visible
+    .neo-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      color: #111111 !important;
+      box-shadow:
+        1px 1px 0 #111111,
+        2px 2px 0 #111111,
+        3px 3px 0 #111111,
+        4px 4px 0 #111111,
+        5px 5px 0 #111111,
+        6px 6px 0 #111111,
+        7px 7px 0 #111111,
+        8px 8px 0 #111111;
     }
 
-    .burst-link:hover {
-      transform: scale(1.09) rotate(-2.5deg);
-      color: #111 !important;
-      filter: drop-shadow(2px 3px 0 rgba(25, 25, 25, .25))
+    .neo-btn:active {
+      transform: translate(4px, 4px);
+      box-shadow:
+        1px 1px 0 #111111,
+        2px 2px 0 #111111;
     }
 
-    .burst-link:nth-child(even):hover {
-      transform: scale(1.09) rotate(2.5deg)
-    }
+    .neo-pink { background: #ff82d6; }
+    .neo-yellow { background: #ffc117; }
+    .neo-purple { background: #9353f7; }
+    .neo-orange { background: #f26430; }
+    .neo-green { background: #4ad682; }
 
     .menu-btn {
       display: none;
@@ -2465,36 +2481,11 @@
 
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false">☰</button>
       <nav class="navlinks" aria-label="Main navigation">
-        <a class="burst-link" href="#work" data-cursor="WORK">
-          <svg viewBox="0 0 120 45" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#comicBurstShape" fill="#f5a9cb" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 1.4" />
-          </svg>
-          <span>Work</span>
-        </a>
-        <a class="burst-link" href="/notebook/" data-cursor="READ">
-          <svg viewBox="0 0 120 45" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#comicBurstShape" fill="#4dd2f7" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 1.4" />
-          </svg>
-          <span>Notebook</span>
-        </a>
-        <a class="burst-link" href="#experience" data-cursor="VIEW" style="width:102px">
-          <svg viewBox="0 0 120 45" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#comicBurstShape" fill="#a537b5" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 1.4" />
-          </svg>
-          <span>Experience</span>
-        </a>
-        <a class="burst-link" href="#about" data-cursor="ABOUT">
-          <svg viewBox="0 0 120 45" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#comicBurstShape" fill="#f5ea45" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 1.4" />
-          </svg>
-          <span>About</span>
-        </a>
-        <a class="burst-link" href="#contact" data-cursor="HELLO">
-          <svg viewBox="0 0 120 45" preserveAspectRatio="none" aria-hidden="true">
-            <use href="#comicBurstShape" fill="#44d881" stroke="#191919" stroke-width="1.5" stroke-dasharray="3 1.4" />
-          </svg>
-          <span>Contact</span>
-        </a>
+        <a class="neo-btn neo-pink" href="#work" data-cursor="WORK">Work</a>
+        <a class="neo-btn neo-yellow" href="/notebook/" data-cursor="READ">Notebook</a>
+        <a class="neo-btn neo-purple" href="#experience" data-cursor="VIEW">Experience</a>
+        <a class="neo-btn neo-orange" href="#about" data-cursor="ABOUT">About</a>
+        <a class="neo-btn neo-green" href="#contact" data-cursor="HELLO">Contact</a>
       </nav>
     </div>
   </header>
