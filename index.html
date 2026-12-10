@@ -54,8 +54,9 @@
       --accent: var(--orange);
     }
     *{box-sizing:border-box}
-    html{scroll-behavior:smooth;overflow-x:hidden}
-    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden;width:100%;transition:background-color .4s ease}
+    html{scroll-behavior:smooth;overflow-x:clip;max-width:100%}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:clip;max-width:100%;width:100%;transition:background-color .4s ease}
+    main{overflow-x:clip;max-width:100%}
     a{color:inherit;text-decoration:none}
     button{font:inherit;color:inherit}
 
@@ -756,19 +757,19 @@
       .menu-btn{display:block}
       .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:var(--paper);padding:20px 24px 24px;border-bottom:1.5px solid var(--ink);flex-direction:row;flex-wrap:wrap;justify-content:center;gap:14px;z-index:35;box-shadow:0 8px 20px rgba(25,25,25,.08)}
       .navlinks.open{display:flex}
-      .hero{min-height:520px;padding:6px 12px 0}
-      .hero-stage{height:500px}
-      .hero-hand{font-size:18px}
-      .hero-hand-left{left:2%;top:10%;transform:rotate(-2deg)}
-      .hero-hand-right{right:2%;top:10%;transform:rotate(1deg)}
-      .hero-hand-right .hand-line + .hand-line{padding-left:6px}
-      .hero-cutout-photo{width:min(330px,84vw);max-height:74%}
-      .role-star-item{font-size:11.5px}
-      .role-1{top:23%;left:22%}
-      .role-2{top:36%;left:3%}
-      .role-3{top:53%;left:3%}
-      .role-4{top:34%;right:3%}
-      .role-5{top:53%;right:3%}
+      .hero{min-height:530px;padding:6px 12px 0;max-width:100vw;overflow-x:clip}
+      .hero-stage{height:510px;max-width:100%}
+      .hero-hand{font-size:14.5px}
+      .hero-hand-left{left:3%;top:7%;transform:rotate(-2deg)}
+      .hero-hand-right{right:3%;top:7%;transform:rotate(1deg);text-align:right}
+      .hero-hand-right .hand-line + .hand-line{padding-left:0}
+      .hero-cutout-photo{width:min(270px,72vw);max-height:70%}
+      .role-star-item{font-size:11px}
+      .role-1{top:17%;left:42%}
+      .role-2{top:30%;left:4%}
+      .role-3{top:47%;left:4%}
+      .role-4{top:27%;right:4%}
+      .role-5{top:47%;right:4%}
       section{padding:68px 0}.section-head{display:block}.section-note{margin-top:15px}.about-grid{grid-template-columns:1fr;gap:40px}.about-card{max-width:320px}.pull-quote{flex-direction:column;align-items:start}.stats{margin-top:28px}.project-grid,.experience-grid,.blog-grid{grid-template-columns:1fr}
       .project:nth-child(odd),.project:nth-child(even){transform:none}
       .exp{padding:22px 0;grid-template-columns:85px 1fr}.exp:nth-child(odd){border-right:0}.exp:nth-last-child(-n+2){border-bottom:1px solid var(--line)}.exp:last-child{border-bottom:0}
