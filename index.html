@@ -927,6 +927,162 @@
       border-bottom: 1.5px solid var(--ink)
     }
 
+    /* Published Website Clips Index */
+    .clips-wrap {
+      margin-top: 56px;
+      padding-top: 44px;
+      border-top: 1.5px solid var(--ink);
+    }
+
+    .clips-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .clips-head h3 {
+      font: 600 clamp(26px, 3.2vw, 38px)/1.05 var(--serif);
+      margin: 6px 0 0;
+      letter-spacing: -0.02em;
+    }
+
+    .clips-head h3 em {
+      font-style: italic;
+      font-weight: 500;
+    }
+
+    .clip-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .clip-filter {
+      border: 1.5px solid var(--ink);
+      border-radius: 100px;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 15px;
+      font: 500 12px var(--mono);
+      cursor: pointer;
+      transition: all .2s;
+    }
+
+    .clip-filter.active,
+    .clip-filter:hover {
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .clips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .clip-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 20px 22px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform .22s cubic-bezier(.22, 1, .36, 1), box-shadow .22s, background-color .22s;
+    }
+
+    .clip-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 var(--ink);
+      background: #fffdf9;
+    }
+
+    .clip-card.is-hidden {
+      display: none;
+    }
+
+    .clip-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .clip-pub {
+      font: 600 10px var(--mono);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: #f5ecdc;
+    }
+
+    .clip-pub[data-site="knowyourgujarat"] {
+      background: #e6efe6;
+    }
+
+    .clip-tag {
+      font: 10px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .clip-title {
+      font: 600 17px/1.35 var(--serif);
+      margin: 0;
+      color: var(--ink);
+    }
+
+    .clip-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      font: 11px var(--mono);
+      color: var(--muted);
+    }
+
+    .clip-card:hover .clip-foot span:last-child {
+      color: var(--ink);
+    }
+
+    .clips-actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .clips-toggle {
+      border: 1.5px solid var(--ink);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 11px 22px;
+      border-radius: 999px;
+      font: 600 12px var(--mono);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform .18s, box-shadow .18s, background .18s, color .18s;
+    }
+
+    .clips-toggle:hover {
+      background: var(--ink);
+      color: #fff;
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--orange);
+    }
+
     .filters {
       display: flex;
       gap: 8px;
@@ -2166,6 +2322,7 @@
       }
 
       .project-grid,
+      .clips-grid,
       .experience-grid,
       .blog-grid {
         grid-template-columns: 1fr
@@ -2778,6 +2935,137 @@
                   spread ↗</span></div>
             </div>
           </article>
+        </div>
+
+        <div class="clips-wrap reveal" id="published-clips">
+          <div class="clips-head">
+            <div>
+              <div class="kicker mono">Published website clips · 22 live bylines</div>
+              <h3>Articles written for <em>websites.</em></h3>
+            </div>
+            <p class="section-note">Live SEO features, technical case studies, and civic journalism published on client
+              &amp; editorial websites.</p>
+          </div>
+          <div class="clip-filters" role="group" aria-label="Filter published articles by website">
+            <button type="button" class="clip-filter active" data-clip-filter="all">All (22)</button>
+            <button type="button" class="clip-filter" data-clip-filter="vymanika">Vymanika Aerospace (14)</button>
+            <button type="button" class="clip-filter" data-clip-filter="knowyourgujarat">Know Your Gujarat (8)</button>
+          </div>
+          <div class="clips-grid" id="clipsGrid">
+            <a class="clip-card" data-pub="vymanika" data-featured="true" href="https://vymanikaaerospace.com/blog/reliance-pipeline-inspection" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Case Study</span></div>
+              <h4 class="clip-title">Industrial Pipeline Drone Inspection for Reliance Industries Limited: Thermal &amp; LiDAR Case Study</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="knowyourgujarat" data-featured="true" href="https://knowyourgujarat.org/blogs/gujarats-primary-healthcare-in-2026-what-phcs-mean-for-everyday-citizens" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Healthcare</span></div>
+              <h4 class="clip-title">Gujarat’s Primary Healthcare in 2026: What PHCs Mean for Everyday Citizens</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="vymanika" data-featured="true" href="https://vymanikaaerospace.com/blog/mp-powerline-inspection" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Case Study</span></div>
+              <h4 class="clip-title">High-Voltage Power Line Drone Inspection in Madhya Pradesh: Thermal &amp; LiDAR Case Study</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="knowyourgujarat" data-featured="true" href="https://knowyourgujarat.org/blogs/the-other-side-of-gujarats-education-story" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Education</span></div>
+              <h4 class="clip-title">The Other Side of Gujarat's Education Story</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="vymanika" data-featured="true" href="https://vymanikaaerospace.com/blog/mems-gyroscope-in-drones-how-it-works" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Deep Tech</span></div>
+              <h4 class="clip-title">MEMS Gyroscope in Drones: The Tiny Chip That Keeps Every Drone in the Air</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="knowyourgujarat" data-featured="true" href="https://knowyourgujarat.org/blogs/rti-facts-about-your-school" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Civic / RTI</span></div>
+              <h4 class="clip-title">RTI: Your Tool for Getting the Real Facts About Your School</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="vymanika" data-featured="true" href="https://vymanikaaerospace.com/blog/dgca-drone-rules-in-india-uin-airspace-zones" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Regulation</span></div>
+              <h4 class="clip-title">DGCA Drone Rules in India (2026): UIN Registration, Airspace Zones, Remote Pilot Certification and Latest Updates</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card" data-pub="knowyourgujarat" data-featured="true" href="https://knowyourgujarat.org/blogs/who-decides-your-school-standards" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Policy</span></div>
+              <h4 class="clip-title">Who Decides Your School's Standards? The Roles of RTE, NCERT, GCERT and the Gujarat Government</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/small-class-vs-medium-class-dgca-drone-license-india" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Career Guide</span></div>
+              <h4 class="clip-title">Small vs Medium Class DGCA Drone License in India: Which One Do You Actually Need?</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/agriculture-drone-price-in-india-spraying-roi" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Agri-Tech</span></div>
+              <h4 class="clip-title">Agriculture Drone Price in India (10L vs 16L vs 20L): 2026 Buying Guide and Spraying Business ROI</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/namo-drone-didi-scheme-subsidy-gujarat" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Policy &amp; Subsidy</span></div>
+              <h4 class="clip-title">Namo Drone Didi Scheme 2026: Subsidy, Eligibility, 15-Day RPTO Training &amp; Gujarat Process</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/dgca-drone-pilot-license-eligibility-career-guide-india" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Career Guide</span></div>
+              <h4 class="clip-title">All India DGCA Drone Pilot License Process, Eligibility &amp; Career Guide (2026)</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/dgca-drone-pilot-training-in-gujarat-5-day-guide" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Training</span></div>
+              <h4 class="clip-title">DGCA Drone Pilot Training in Gujarat: 5-Day Medium-Class Course, Eligibility &amp; Career Guide</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/drone-sales-repair-service-center-surat-gujarat" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Service Guide</span></div>
+              <h4 class="clip-title">Drone Sales, Repair &amp; Service Center in Surat, Gujarat: Complete Guide for Pilots &amp; Farmers</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/small-class-drone-pilot-training-course-gujarat" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Training</span></div>
+              <h4 class="clip-title">Small Class Drone Pilot Training Course (2 kg to 25 kg): DGCA-Certified Training in Gujarat</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/navsari-krishi-mela" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Field Story</span></div>
+              <h4 class="clip-title">Empowering Farmers with Agriculture Drones at Krishi Mela, Navsari Agriculture University</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/30000-acres-spraying-milestone" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Milestone</span></div>
+              <h4 class="clip-title">30,000+ Acres Sprayed Across 15 Gujarat Districts: Vymanika’s Agricultural Drone Milestone</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="vymanika" href="https://vymanikaaerospace.com/blog/viksit-bharat-yatra" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="vymanika">vymanikaaerospace.com</span><span class="clip-tag">Field Story</span></div>
+              <h4 class="clip-title">Viksit Bharat Sankalp Yatra: Vymanika Aerospace’s Live Drone Demos Across 15,000+ Villages</h4>
+              <div class="clip-foot"><span>Vymanika Aerospace</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="knowyourgujarat" href="https://knowyourgujarat.org/blogs/a-clean-hospital-a-safer-tomorrow" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Public Health</span></div>
+              <h4 class="clip-title">A Clean Hospital, A Safer Tomorrow</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="knowyourgujarat" href="https://knowyourgujarat.org/blogs/beyond-the-big-hospital-gujarats-primary-healthcare-network" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Healthcare</span></div>
+              <h4 class="clip-title">Beyond the Big Hospital: How Gujarat's Primary Healthcare Network Actually Works</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="knowyourgujarat" href="https://knowyourgujarat.org/blogs/informed-citizens-build-accountable-schools" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Civic</span></div>
+              <h4 class="clip-title">Informed Citizens Build Accountable Schools</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+            <a class="clip-card is-hidden" data-pub="knowyourgujarat" href="https://knowyourgujarat.org/blogs/right-to-education-act-standards" target="_blank" rel="noopener noreferrer" data-cursor="OPEN">
+              <div class="clip-top"><span class="clip-pub" data-site="knowyourgujarat">knowyourgujarat.org</span><span class="clip-tag">Education / RTE</span></div>
+              <h4 class="clip-title">Your Child Has the Right to Education. But What Does That Actually Mean?</h4>
+              <div class="clip-foot"><span>Know Your Gujarat</span><span>Read live ↗</span></div>
+            </a>
+          </div>
+          <div class="clips-actions">
+            <button type="button" class="clips-toggle" id="clipsToggleBtn">Show all 22 articles ↓</button>
+          </div>
         </div>
       </div>
     </section>
@@ -4108,6 +4396,51 @@
     }
     window.addEventListener('hashchange', checkStoryRoute);
     checkStoryRoute();
+
+    // Published Website Clips filter & expand toggle
+    (function () {
+      const filterBtns = document.querySelectorAll('.clip-filter');
+      const clipCards = document.querySelectorAll('#clipsGrid .clip-card');
+      const toggleBtn = document.getElementById('clipsToggleBtn');
+      if (!filterBtns.length || !clipCards.length) return;
+
+      let activePub = 'all';
+      let showAll = false;
+
+      function renderClips() {
+        clipCards.forEach(card => {
+          const matchesPub = activePub === 'all' || card.dataset.pub === activePub;
+          const visible = activePub === 'all'
+            ? (showAll || card.dataset.featured === 'true')
+            : matchesPub;
+          card.classList.toggle('is-hidden', !visible);
+        });
+        if (toggleBtn) {
+          if (activePub !== 'all') {
+            toggleBtn.style.display = 'none';
+          } else {
+            toggleBtn.style.display = 'inline-block';
+            toggleBtn.textContent = showAll ? 'Show featured 8 ↑' : 'Show all 22 articles ↓';
+          }
+        }
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePub = btn.dataset.clipFilter || 'all';
+          renderClips();
+        });
+      });
+
+      toggleBtn?.addEventListener('click', () => {
+        showAll = !showAll;
+        renderClips();
+      });
+
+      renderClips();
+    })();
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
