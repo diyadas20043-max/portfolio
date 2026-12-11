@@ -270,6 +270,12 @@
       text-decoration: none;
       color: var(--ink);
     }
+    .brand-logo-img {
+      height: 42px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(1.5px 2px 0 rgba(25, 25, 25, .16));
+    }
     .brand-name {
       font-family: var(--serif-display);
       font-size: 28px;
@@ -774,9 +780,8 @@
   <!-- Site Navigation -->
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="/" data-cursor="HOME">
-        <span class="brand-name">Diya Das</span>
-        <span class="brand-pill">Notebook</span>
+      <a class="brand" href="/" data-cursor="HOME" aria-label="Diya Das — Home">
+        <img class="brand-logo-img" src="/diya-das-logo.png" width="176" height="42" fetchpriority="high" decoding="sync" alt="Diya Das" />
       </a>
 
       <nav class="nav-links">
